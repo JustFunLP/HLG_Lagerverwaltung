@@ -4,7 +4,7 @@ Die Versionsinfo liegt im öffentlichen Repo HLG_Lager_Updates (nur Programm, ke
 Bei Start über start_windows.bat ist die Funktion ausgeschaltet.
 """
 from __future__ import annotations
-import hashlib, json, os, re, subprocess, sys, threading, time, urllib.request
+import hashlib, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
 from pathlib import Path
 
 try: from .version import VERSION
@@ -29,7 +29,11 @@ def _tuple(v):
 
 def _open(name, timeout=20):
     req = urllib.request.Request(BASE_URL + name, headers={'User-Agent': f'HLG-Lagerverwaltung/{VERSION}', 'Cache-Control': 'no-cache'})
-    return urllib.request.urlopen(req, timeout=timeout)
+    for wait in (2, 5, 0):  # kurze Überlastung bei GitHub überbrücken
+        try: return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or not wait: raise
+            time.sleep(wait)
 
 
 def check():

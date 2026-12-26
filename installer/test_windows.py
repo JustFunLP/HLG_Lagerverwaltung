@@ -72,7 +72,9 @@ setup('HLG_Lager_setup.exe','/ALTBESTAND='+str(old)); ok(rows(DATA/'lager.db')==
 subprocess.Popen([str(EXE)]); wait(lambda:get('/api/update/status'),60,'Start 2'); ok(get('/api/items/1')['name']=='GEÄNDERT' and get('/static/uploads/x.png',True)==b'ALT','Änderungen und Bilder übernommen')
 time.sleep(10); close()
 # Echtes Update von der veröffentlichten Version 1.0.0
-alt=R/'build/alt100.exe'; alt.write_bytes(urllib.request.urlopen('https://raw.githubusercontent.com/JustFunLP/HLG_Lager_Updates/main/HLG_Lager_Update_1.0.0.exe',timeout=120).read())
+alt=R/'build/alt100.exe'
+def laden(): alt.write_bytes(urllib.request.urlopen('https://raw.githubusercontent.com/JustFunLP/HLG_Lager_Updates/main/HLG_Lager_Update_1.0.0.exe',timeout=120).read()); return True
+wait(laden,120,'Download 1.0.0')
 ok(subprocess.run([str(alt),'/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'],timeout=300).returncode==0,'1.0.0 installiert')
 offer(VER,R/'ausgabe/HLG_Lager_Update.exe'); vor=rows(DATA/'lager.db'); subprocess.Popen([str(EXE)])
 wait(lambda:get('/api/update/status')['available']==VER,60,'1.0.0 erkennt Update nicht'); time.sleep(8)
