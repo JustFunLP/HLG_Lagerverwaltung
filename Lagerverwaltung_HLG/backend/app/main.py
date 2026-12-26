@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -33,6 +33,23 @@ except ImportError: import updater
 
 @app.get('/api/update/status')
 def update_status(): return updater.state
+
+@app.post('/api/update/check')
+def update_check(): return updater.check_now()
+
+SETTINGS = DATA / 'einstellungen.json'
+
+def load_settings():
+    try:
+        d=json.loads(SETTINGS.read_text(encoding='utf-8')); return d if isinstance(d,dict) else {}
+    except (OSError,ValueError): return {}
+
+@app.put('/api/settings/theme')
+def set_theme(payload: dict):
+    theme=payload.get('theme')
+    if theme not in ('light','dark'): raise HTTPException(400,'Unbekannte Darstellung')
+    SETTINGS.write_text(json.dumps({**load_settings(),'theme':theme}),encoding='utf-8')
+    return {'ok':True}
 
 @app.post('/api/update/install')
 def update_install():
@@ -301,7 +318,10 @@ def sync_units(c, item_id:int, quantity:float, tracking_mode:str, parent_storage
             c.execute(f"DELETE FROM item_units WHERE id IN ({','.join('?'*len(remove))})",remove)
 
 @app.get('/')
-def root(): return FileResponse(STATIC/'index.html')
+def root():
+    html=(STATIC/'index.html').read_text(encoding='utf-8')
+    if load_settings().get('theme')=='dark': html=html.replace('<html lang="de">','<html lang="de" data-theme="dark">',1)
+    return HTMLResponse(html,headers={'Cache-Control':'no-store'})
 
 @app.get('/api/categories')
 def categories():

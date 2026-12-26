@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HLG Lagerverwaltung</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HLG Lagerverwaltung</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/dark.css?v=1.0.1"></head><body>
 <div class="app">
 <aside class="sidebar">
   <div class="brand"><img class="brand-logo" src="/static/logo_hlg.jpg" alt="Logo Historische Löschgruppe"><div><strong>Lagerverwaltung</strong><span>Historische Löschgruppe</span></div></div>
@@ -11,8 +11,8 @@
   <div class="nav-label">Kategorien</div><div id="catnav" class="catnav"></div>
 </aside>
 <main class="content">
-  <header class="topbar"><div><h1 id="title">Übersicht</h1><p id="subtitle">Historischer Bestand</p></div><div class="top-actions"><button id="addItemBtn" class="btn primary" onclick="openItem()">+ Gegenstand</button></div></header>
+  <header class="topbar"><div><h1 id="title">Übersicht</h1><p id="subtitle">Historischer Bestand</p></div><div class="top-actions"><button id="addItemBtn" class="btn primary" onclick="openItem()">+ Gegenstand</button><button id="updateBtn" class="icon-btn" type="button" data-state="unknown" title="Update-Status wird geprüft …" aria-label="Update-Status"><svg class="u-unknown" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/></svg><svg class="u-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16 9.6"/></svg><svg class="u-new" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg></button><button id="themeBtn" class="icon-btn" type="button" title="Dunkle Ansicht" aria-label="Zwischen heller und dunkler Ansicht wechseln"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg></button></div></header>
   <section id="view"></section>
 </main></div>
 <div id="modal" class="modal hidden"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><div id="modalbody"></div></div></div>
-<script src="/static/app.js?v=2"></script><script src="/static/update.js?v=1"></script></body></html>
+<script src="/static/app.js?v=2"></script><script src="/static/update.js?v=1.0.1"></script></body></html>

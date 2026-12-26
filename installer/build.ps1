@@ -5,6 +5,7 @@ Set-Location (Split-Path $PSScriptRoot)
 function Ok($m){ if($LASTEXITCODE -ne 0){ throw "$m fehlgeschlagen" } }
 $app='Lagerverwaltung_HLG\backend\app'
 $ver=(Select-String -Path "$app\version.py" -Pattern "'([\d.]+)'").Matches[0].Groups[1].Value
+$hinweis=([regex]::Match([IO.File]::ReadAllText("$PWD\$app\version.py"),"HINWEIS = '([^']*)'")).Groups[1].Value
 New-Item -ItemType Directory -Force build | Out-Null
 python -m pip install -q -r Lagerverwaltung_HLG\backend\requirements.txt pywebview==6.2.1 pyinstaller==6.22.3 pillow; Ok 'pip'
 python -c "from PIL import Image,ImageOps; i=Image.open(r'$app\static\logo_hlg.jpg').convert('RGB'); s=max(i.size); q=Image.new('RGB',(s,s),'white'); q.paste(i,((s-i.width)//2,(s-i.height)//2)); q.resize((256,256),Image.LANCZOS).save(r'build\hlg.ico',sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"; Ok 'Icon'
@@ -20,7 +21,7 @@ App 'dist'
 & $iscc /Q "/DAppVer=$ver" /DMITBESTAND installer\setup.iss; Ok 'Setup'
 & $iscc /Q "/DAppVer=$ver" installer\setup.iss; Ok 'Update'
 $h=(Get-FileHash ausgabe\HLG_Lager_Update.exe -Algorithm SHA256).Hash.ToLower()
-[IO.File]::WriteAllText("$PWD\ausgabe\version.json",(@{version=$ver;datei="HLG_Lager_Update_$ver.exe";sha256=$h;hinweis=''}|ConvertTo-Json))
+[IO.File]::WriteAllText("$PWD\ausgabe\version.json",(@{version=$ver;datei="HLG_Lager_Update_$ver.exe";sha256=$h;hinweis=$hinweis}|ConvertTo-Json))
 if($Test){
   $orig=[IO.File]::ReadAllText("$PWD\$app\version.py")
   try { [IO.File]::WriteAllText("$PWD\$app\version.py","VERSION = '99.0.0'`n"); App 'dist99' } finally { [IO.File]::WriteAllText("$PWD\$app\version.py",$orig) }

@@ -11,6 +11,8 @@ Python wird nicht benötigt.
 ## Updates
 Das Programm sucht beim Start und danach alle 30 Minuten nach einer neuen Version und zeigt unten rechts einen Hinweis. „Jetzt aktualisieren“ lädt das Update, installiert es und startet das Programm neu.
 
+Das Symbol oben rechts zeigt den Stand: grüner Haken = aktuell, roter Pfeil = neue Version, grauer Kreis = unbekannt (z. B. offline). Ein Klick prüft sofort.
+
 ## Bestand und Sicherung
 Alles liegt unter `%LOCALAPPDATA%\HLG Lagerverwaltung`, getrennt vom Programm. Updates und Deinstallation fassen den Ordner nicht an. Vor dem ersten Start einer neuen Version wird die Datenbank nach `sicherungen` kopiert. Für eine vollständige Sicherung das Programm schließen und den ganzen Ordner kopieren.
 
@@ -24,9 +26,11 @@ Alles liegt unter `%LOCALAPPDATA%\HLG Lagerverwaltung`, getrennt vom Programm. U
 | `installer/` | Startprogramm, Setup und automatischer Windows-Test |
 
 ## Neue Version veröffentlichen
-1. Nummer in `Lagerverwaltung_HLG/backend/app/version.py` erhöhen und nach `main` hochladen.
+1. Nummer und Hinweistext in `Lagerverwaltung_HLG/backend/app/version.py` anpassen und nach `main` hochladen.
 2. GitHub baut und testet automatisch. Danach liegen die Setups unter Releases, die Update-Datei samt `version.json` zusätzlich im Zweig `ausgabe`.
 3. `HLG_Lager_Update_x.y.z.exe` und `version.json` aus dem Zweig `ausgabe` ins öffentliche Repo `HLG_Lager_Updates` übernehmen. Erst dann sehen installierte Programme das Update.
+
+Nach Änderungen an `style.css` einmal `python installer/dark_css.py` ausführen, das erzeugt die dunklen Farben neu.
 
 Niemals `HLG_Lager_setup.exe` ins öffentliche Repo legen, sie enthält den Bestand.
 

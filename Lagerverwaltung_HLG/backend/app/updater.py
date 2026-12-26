@@ -14,7 +14,7 @@ BASE_URL = os.environ.get('HLG_UPDATE_URL', 'https://raw.githubusercontent.com/J
 INTERVAL = int(os.environ.get('HLG_UPDATE_INTERVALL', '1800'))
 MAX_SIZE = 200 * 1024 * 1024
 
-state = {'enabled': False, 'current': VERSION, 'available': None, 'notes': '', 'status': 'idle', 'progress': 0, 'error': None}
+state = {'enabled': False, 'current': VERSION, 'available': None, 'notes': '', 'status': 'idle', 'progress': 0, 'error': None, 'check': 'unknown'}
 _info = None
 _lock = threading.Lock()
 _quit = None
@@ -44,10 +44,16 @@ def check():
         _info = d; state.update(available=d['version'], notes=str(d.get('hinweis') or '')[:300])
 
 
+def check_now():
+    if state['enabled']:
+        try: check(); state['check'] = 'ok'
+        except Exception as e: print('Update-Pruefung nicht moeglich:', e, flush=True); state['check'] = 'failed'  # z. B. offline
+    return state
+
+
 def _loop():
     while True:
-        try: check()
-        except Exception as e: print('Update-Pruefung nicht moeglich:', e, flush=True)  # z. B. offline
+        check_now()
         time.sleep(INTERVAL)
 
 
