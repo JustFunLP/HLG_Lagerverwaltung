@@ -26,7 +26,9 @@ def already_running():
     _mutex = kernel32.CreateMutexW(None, False, 'HLG_Lagerverwaltung_laeuft')
     if ctypes.get_last_error() != 183: return False
     h = user32.FindWindowW(None, f'{NAME} {VERSION}')
-    if h: user32.ShowWindow(h, 9); user32.SetForegroundWindow(h)
+    if h:
+        if user32.IsIconic(h): user32.ShowWindow(h, 9)
+        user32.SetForegroundWindow(h)
     return True
 
 

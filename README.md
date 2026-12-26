@@ -1,13 +1,18 @@
 # HLG Lagerverwaltung
 
-Lokale Lagerverwaltung der Historischen Löschgruppe (HLG). Läuft unter Windows im Browser, ohne Cloud.
+Lagerverwaltung der Historischen Löschgruppe (HLG) als Windows-Programm. Bestand und Bilder bleiben auf dem eigenen PC.
 
-## Start
-1. Python 3 installieren und dabei „Add Python to PATH“ aktivieren.
-2. `Lagerverwaltung_HLG/start_windows.bat` doppelklicken.
-3. Der Browser öffnet http://127.0.0.1:8000. Das Konsolenfenster offen lassen.
+## Installieren
+1. Unter [Releases](../../releases/latest) die Datei `HLG_Lager_setup.exe` herunterladen und starten.
+2. Beim ersten Mal wählen: mitgelieferten Excel-Bestand verwenden oder den Bestand der bisherigen Browser-Version übernehmen.
 
-Ausführlich: [Installationsanleitung](Installationsanleitung_HLG_Lagerverwaltung.pdf) · [Funktionsübersicht](Lagerverwaltung_HLG/README.txt)
+Python wird nicht benötigt.
+
+## Updates
+Das Programm sucht beim Start und danach alle 30 Minuten nach einer neuen Version und zeigt unten rechts einen Hinweis. „Jetzt aktualisieren“ lädt das Update, installiert es und startet das Programm neu.
+
+## Bestand und Sicherung
+Alles liegt unter `%LOCALAPPDATA%\HLG Lagerverwaltung`, getrennt vom Programm. Updates und Deinstallation fassen den Ordner nicht an. Vor dem ersten Start einer neuen Version wird die Datenbank nach `sicherungen` kopiert. Für eine vollständige Sicherung das Programm schließen und den ganzen Ordner kopieren.
 
 ## Aufbau
 | Pfad | Inhalt |
@@ -16,6 +21,14 @@ Ausführlich: [Installationsanleitung](Installationsanleitung_HLG_Lagerverwaltun
 | `Lagerverwaltung_HLG/backend/app/static/` | Oberfläche, Logo, Bilder |
 | `Lagerverwaltung_HLG/backend/app/lager.db` | Bestand (SQLite) |
 | `Lagerverwaltung_HLG/backend/app/seed_data.json` | Ausgangsbestand aus der Excel 2026 |
+| `installer/` | Startprogramm, Setup und automatischer Windows-Test |
 
-## Achtung beim Aktualisieren
-`lager.db` enthält den Bestand zum Zeitpunkt des Hochladens. Vor jedem Update die eigene `lager.db` sichern und nicht durch die Datei aus dem Repo ersetzen.
+## Neue Version veröffentlichen
+1. Nummer in `Lagerverwaltung_HLG/backend/app/version.py` erhöhen und nach `main` hochladen.
+2. GitHub baut und testet automatisch. Danach liegen die Setups unter Releases, die Update-Datei samt `version.json` zusätzlich im Zweig `ausgabe`.
+3. `HLG_Lager_Update_x.y.z.exe` und `version.json` aus dem Zweig `ausgabe` ins öffentliche Repo `HLG_Lager_Updates` übernehmen. Erst dann sehen installierte Programme das Update.
+
+Niemals `HLG_Lager_setup.exe` ins öffentliche Repo legen, sie enthält den Bestand.
+
+## Bisheriger Start im Browser
+`Lagerverwaltung_HLG/start_windows.bat` funktioniert weiterhin (mit Python, ohne Update-Funktion). Dazu gehört die [bisherige Anleitung](Installationsanleitung_HLG_Lagerverwaltung.pdf).
