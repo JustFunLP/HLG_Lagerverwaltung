@@ -145,7 +145,12 @@ end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
 begin
+#ifdef MITBESTAND
+  // Immer der mitgelieferte Bestand 2026, ohne Nachfrage (Ausnahme: Aufruf mit /ALTBESTAND=Ordner)
+  Result := (PageID = Wahl.ID) or (PageID = Ordner.ID);
+#else
   Result := ((PageID = Wahl.ID) and DatenDa) or ((PageID = Ordner.ID) and (DatenDa or (Wahl.SelectedValueIndex = 0)));
+#endif
 end;
 
 function NextButtonClick(PageID: Integer): Boolean;

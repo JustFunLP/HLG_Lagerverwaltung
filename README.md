@@ -4,7 +4,7 @@ Lagerverwaltung der Historischen Löschgruppe (HLG) als Windows-Programm. Bestan
 
 ## Installieren
 1. Unter [Releases](../../releases/latest) die Datei `HLG_Lager_setup.exe` herunterladen und starten.
-2. Beim ersten Mal wählen: mitgelieferten Excel-Bestand verwenden oder den Bestand der bisherigen Browser-Version übernehmen.
+2. Der mitgelieferte Excel-Bestand 2026 wird automatisch eingerichtet. Ist auf dem PC schon ein Bestand vorhanden, bleibt dieser erhalten.
 
 Python wird nicht benötigt.
 
