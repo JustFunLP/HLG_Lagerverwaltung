@@ -32,3 +32,18 @@ jobs:
           if($LASTEXITCODE -eq 0){ gh release upload "v$v" ausgabe\HLG_Lager_setup.exe ausgabe\HLG_Lager_Update.exe ausgabe\version.json --clobber }
           else { gh release create "v$v" ausgabe\HLG_Lager_setup.exe ausgabe\HLG_Lager_Update.exe ausgabe\version.json --target $env:GITHUB_SHA --title "Version $v" --notes "HLG_Lager_setup.exe: Installation mit Bestand. HLG_Lager_Update.exe: nur Programm." }
           exit $LASTEXITCODE
+      - name: Update-Datei im Zweig "ausgabe" ablegen
+        shell: pwsh
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          New-Item -ItemType Directory build\zweig | Out-Null
+          $v=(Get-Content ausgabe\version.json | ConvertFrom-Json).version
+          Copy-Item ausgabe\version.json build\zweig
+          Copy-Item ausgabe\HLG_Lager_Update.exe "build\zweig\HLG_Lager_Update_$v.exe"
+          Copy-Item build\bilder build\zweig\bilder -Recurse
+          Set-Location build\zweig
+          git init -q -b ausgabe; git config core.autocrlf false
+          git config user.name 'github-actions'; git config user.email 'actions@users.noreply.github.com'
+          git add -A; git commit -qm "Ausgabe $v ($env:GITHUB_SHA)"
+          git push -f "https://x-access-token:$($env:GH_TOKEN)@github.com/$($env:GITHUB_REPOSITORY).git" ausgabe
+          exit $LASTEXITCODE
