@@ -4,3 +4,7 @@ __pycache__/
 *.db-journal
 *.db-wal
 *.db-shm
+build/
+dist/
+dist99/
+ausgabe/

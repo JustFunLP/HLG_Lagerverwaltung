@@ -10,14 +10,34 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 BASE = Path(__file__).resolve().parent
-DB = BASE / 'lager.db'
-SEED = BASE / 'seed_data.json'
+# Installiertes Programm: Bestand und Bilder liegen getrennt vom Programm (HLG_DATA_DIR),
+# damit Updates sie nie anfassen. Ohne die Variable gilt der Programmordner wie bisher.
+DATA = Path(os.environ['HLG_DATA_DIR']) if os.environ.get('HLG_DATA_DIR') else BASE
+DB = DATA / 'lager.db'
+SEED = DATA / 'seed_data.json'
 STATIC = BASE / 'static'
-UPLOADS = STATIC / 'uploads'
+MEDIA = STATIC if DATA == BASE else DATA
+UPLOADS = MEDIA / 'uploads'
 UPLOADS.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title='HLG Lagerverwaltung')
+if MEDIA != STATIC:
+    for _n in ('uploads', 'imported_images', 'category_icons'):
+        (MEDIA / _n).mkdir(parents=True, exist_ok=True)
+        app.mount(f'/static/{_n}', StaticFiles(directory=MEDIA / _n), name=_n)
 app.mount('/static', StaticFiles(directory=STATIC), name='static')
+
+
+try: from . import updater
+except ImportError: import updater
+
+@app.get('/api/update/status')
+def update_status(): return updater.state
+
+@app.post('/api/update/install')
+def update_install():
+    if not updater.install(): raise HTTPException(409,'Kein Update verfügbar')
+    return {'ok':True}
 
 
 def conn():
