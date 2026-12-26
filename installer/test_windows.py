@@ -68,4 +68,4 @@ DATA.rename(L/'HLG_Test_alt'); old=R/'build/alt'; shutil.copytree(R/'Lagerverwal
 c=sqlite3.connect(o/'lager.db'); c.execute("update items set name='GEÄNDERT' where id=1"); c.commit(); c.close(); (o/'static/uploads').mkdir(exist_ok=True); (o/'static/uploads/x.png').write_bytes(b'ALT')
 setup('HLG_Lager_setup.exe','/ALTBESTAND='+str(old)); ok(rows(DATA/'lager.db')==rows(o/'lager.db'),'alter Bestand übernommen')
 subprocess.Popen([str(EXE)]); wait(lambda:get('/api/update/status'),60,'Start 2'); ok(get('/api/items/1')['name']=='GEÄNDERT' and get('/static/uploads/x.png',True)==b'ALT','Änderungen und Bilder übernommen')
-close(); print('ALLES OK')
+time.sleep(10); close(); print('ALLES OK')
