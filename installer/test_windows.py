@@ -41,7 +41,7 @@ VER=json.loads((R/'ausgabe/version.json').read_text())['version']
 offer(VER,R/'ausgabe/HLG_Lager_Update.exe')
 
 setup('HLG_Lager_setup.exe'); ok(rows(DATA/'lager.db')==rows(SRC/'lager.db'),'Bestand identisch installiert')
-subprocess.Popen([str(EXE)]); s=wait(lambda:get('/api/update/status'),60,'Start'); ok(s['current']==VER and s['enabled'],'Programm läuft, Version '+VER)
+subprocess.Popen([str(EXE)]); s=wait(lambda:(lambda x:x['enabled'] and x)(get('/api/update/status')),60,'Start'); ok(s['current']==VER and s['enabled'],'Programm läuft, Version '+VER)
 items=get('/api/items'); ok(len(items)==488 and sum(i['quantity'] for i in items)==593,'488 Einträge, 593 Stück')
 pics={i['image'] for i in items if i['image']}|{c['icon'] for c in get('/api/categories') if c['icon']}
 c=sqlite3.connect(SRC/'lager.db'); pics|={r[0] for r in c.execute("select image from item_units where image<>''")}; c.close()
